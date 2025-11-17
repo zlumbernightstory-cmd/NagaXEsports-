@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Squad Registration — Naga X ESports</title>
+<link rel="stylesheet" href="style.css" />
+<script>
+function toggleNav(){
+  const l = document.querySelector('.nav-links');
+  if(!l) return;
+  l.style.display = (l.style.display === 'flex') ? 'none' : 'flex';
+}
+
+// WhatsApp submission + validation
+function sendToWhatsApp(e){
+  e.preventDefault();
+  const form = document.getElementById('regForm');
+  const required = form.querySelectorAll('[data-required]');
+  
+  for(let el of required){
+    if(!el.value || el.value.trim()===''){
+      alert('Please fill: '+(el.dataset.label||el.placeholder));
+      el.focus(); 
+      return;
+    }
+  }
+
+  const contact = form.querySelector('[name="leaderContact"]').value.trim();
+  if(!/^[0-9()+\-\s]{7,20}$/.test(contact)){
+    alert('Enter a valid leader contact number'); 
+    form.querySelector('[name="leaderContact"]').focus(); 
+    return;
+  }
+
+  const data = new FormData(form);
+  let msg = `📢 Naga X ESports Squad Registration\n\n`;
+  msg += `Squad: ${data.get('squadName')}\n`;
+  msg += `Participation: ${data.get('participation')}\n`;
+  msg += `Players:\n`;
+  for(let i=1;i<=5;i++){ msg += `${i}. ${data.get('player'+i)}\n`; }
+  msg += `Leader: ${data.get('leaderName')} | ${data.get('leaderContact')}\n`;
+  msg += `Game Mode: ${data.get('gameMode')}\nDistrict: ${data.get('district')}`;
+
+  // WhatsApp admin numbers (replace with your actual numbers)
+  const admins = ["911234567890","919876543210","918765432109"];
+
+  admins.forEach(number => {
+    const waLink = `https://wa.me/${number}?text=${encodeURIComponent(msg)}`;
+    window.open(waLink, '_blank');
+  });
+
+  form.reset();
+  alert('✅ Registration sent to WhatsApp admins!');
+}
+</script>
+<style>
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #0a0f1e;
+  color: #cfe3ff;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background-color: #0e1320;
+}
+
+.nav-links a {
+  color: #cfe3ff;
+  margin: 0 10px;
+  text-decoration: none;
+}
+
+.nav-toggle {
+  background: none;
+  border: 1px solid #7bb2ff;
+  color: #7bb2ff;
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.portal-container {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.portal-box {
+  background-color: #0e1320;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 700px;
+  width: 100%;
+}
+
+.portal-box h2 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.sub {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #bfcff6;
+  font-size: 14px;
+}
+
+.portal-form .section-title {
+  font-weight: bold;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: none;
+  background-color: #1b2030;
+  color: #cfe3ff;
+}
+
+.players {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.player-box {
+  flex: 1 1 calc(50% - 10px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.player-box.full { flex: 1 1 100%; }
+
+.player-box .num {
+  background-color: #7bb2ff;
+  color: #0a0f1e;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.portal-grid {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.portal-grid div { flex: 1 1 48%; }
+
+.form-actions {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.btn-full {
+  background-color: #7bb2ff;
+  color: #0a0f1e;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+}
+
+.btn-full:hover {
+  background-color: #5a8bcc;
+}
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+  color: #cfe3ff;
+  background-color:#0a0f1e;
+}
+</style>
+</head>
+
+<body>
+<nav class="navbar">
+  <a class="logo" href="index.html"><div class="mark">NX</div>Naga X ESports</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="registration.html">Register</a>
+  </div>
+  <button class="nav-toggle" onclick="toggleNav()">Menu</button>
+</nav>
+
+<main class="portal-container">
+  <div class="portal-box" role="form" aria-labelledby="portalTitle">
+    <h2 id="portalTitle">Squad Registration Portal</h2>
+    <p class="sub">Fill all fields to register your squad. Leader will be the primary contact.</p>
+
+    <form id="regForm" class="portal-form" onsubmit="sendToWhatsApp(event)">
+
+      <div class="section-title">Squad Information</div>
+      <input class="input" name="squadName" data-required data-label="Squad Name" placeholder="Squad Name" />
+      <input class="input" name="participation" data-required data-label="Participation Name" placeholder="Participation Name" />
+
+      <div class="section-title">Players (5)</div>
+      <div class="players">
+        <div class="player-box"><div class="num">1</div><input class="input" name="player1" data-required data-label="Player 1" placeholder="Player 1 Name" /></div>
+        <div class="player-box"><div class="num">2</div><input class="input" name="player2" data-required data-label="Player 2" placeholder="Player 2 Name" /></div>
+        <div class="player-box"><div class="num">3</div><input class="input" name="player3" data-required data-label="Player 3" placeholder="Player 3 Name" /></div>
+        <div class="player-box"><div class="num">4</div><input class="input" name="player4" data-required data-label="Player 4" placeholder="Player 4 Name" /></div>
+        <div class="player-box full"><div class="num">5</div><input class="input" name="player5" data-required data-label="Player 5" placeholder="Player 5 Name" /></div>
+      </div>
+
+      <div class="section-title">Leader Details</div>
+      <div class="portal-grid">
+        <div><input class="input" name="leaderName" data-required data-label="Leader Name" placeholder="Leader Name" /></div>
+        <div><input class="input" name="leaderContact" data-required data-label="Leader Contact" placeholder="Leader Contact Number" /></div>
+      </div>
+
+      <div class="section-title">Tournament Details</div>
+      <div class="portal-grid">
+        <div>
+          <label class="label">Select Game Mode</label>
+          <select name="gameMode" class="input" data-required data-label="Game Mode">
+            <option value="">-- Choose Game Mode --</option>
+            <option value="PUBG Mobile">PUBG Mobile</option>
+            <option value="BGMI">BGMI</option>
+            <option value="Free Fire">Free Fire</option>
+            <option value="Call of Duty Mobile">Call of Duty Mobile</option>
+            <option value="Mobile Legends">Mobile Legends</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="label">Select District</label>
+          <select name="district" class="input" data-required data-label="District">
+            <option value="">-- Choose District --</option>
+            <option>Dimapur</option><option>Kohima</option><option>Chumoukedima</option><option>Mokokchung</option>
+            <option>Tuensang</option><option>Wokha</option><option>Phek</option><option>Mon</option>
+            <option>Zunheboto</option><option>Kiphire</option><option>Longleng</option><option>Peren</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-full">Register Now</button>
+      </div>
+
+    </form>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>© 2025 Naga X ESports — All Rights Reserved</p>
+</footer>
+</body>
+</html>

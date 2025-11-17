@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About — Naga X ESports</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    function toggleNav() {
+      const links = document.querySelector('.nav-links');
+      if (!links) return;
+      links.style.display = (links.style.display === 'flex') ? 'none' : 'flex';
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      color: #cfe3ff;
+      background-color: #0a0f1e;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 30px 20px;
+    }
+
+    .section-header h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: #fff;
+    }
+
+    .about-content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .about-text {
+      flex: 1 1 600px;
+      line-height: 1.8;
+    }
+
+    .about-text h3 {
+      color: #fff;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+
+    .about-text p, .about-text ul {
+      margin: 0 0 15px 0;
+      color: #bfcff6;
+      line-height: 1.6;
+    }
+
+    .about-text ul {
+      padding-left: 20px;
+    }
+
+    .side-card {
+      flex: 0 0 300px;
+      background-color: #0e1320;
+      padding: 20px;
+      border-radius: 12px;
+      color: #bfcff6;
+      height: fit-content;
+    }
+
+    .side-card h4 {
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .side-card .small, .side-card a {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #7bb2ff;
+      text-decoration: none;
+    }
+
+    .side-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* FOOTER */
+    .footer {
+      padding: 30px 0;
+      text-align: center;
+      background-color:#0a0f1e;
+      margin-top: 40px;
+      color: #cfe3ff;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .about-content {
+        flex-direction: column;
+      }
+      .side-card {
+        width: 100%;
+      }
+    }
+
+    .video-container {
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    .video-container iframe {
+      width: 100%;
+      height: 200px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a class="logo" href="index.html">
+      <div class="mark">NX</div>
+      Naga X ESports
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="registration.html">Register</a>
+    </div>
+
+    <button class="nav-toggle" onclick="toggleNav()">Menu</button>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="section">
+    <div class="container">
+
+      <div class="section-header">
+        <h2>About Naga X ESports</h2>
+      </div>
+
+      <div class="about-content">
+
+        <!-- LEFT TEXT COLUMN -->
+        <div class="about-text">
+          <p>
+            Naga X ESports is a community-driven esports organization focused on building competitive squads, 
+            hosting transparent tournaments, and empowering mobile gamers across the region.
+          </p>
+
+          <h3>Our Mission</h3>
+          <p>
+            To provide a professional and fair esports environment where players and squads can grow, 
+            compete, and achieve their best performance.
+          </p>
+
+          <h3>Core Values</h3>
+          <ul>
+            <li>Fair Play & Integrity</li>
+            <li>Community Growth</li>
+            <li>Transparent Tournament System</li>
+            <li>Support for Emerging Talent</li>
+          </ul>
+        </div>
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="side-card">
+          <h4>Community Notice</h4>
+          <div class="small">
+            ⚡ All tournaments will be streamed live on our official platforms.
+          </div>
+
+          <div style="height:15px"></div>
+
+          <h4>Join Our WhatsApp Group</h4>
+          <a href="https://chat.whatsapp.com/KnZtKAjqwX77qEx0sIwSOG" target="_blank">
+            Click to Join
+          </a>
+
+          <div style="height:15px"></div>
+
+          <h4>YouTube Video</h4>
+          <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/U5assBE6tQ8" 
+              title="YouTube video player" 
+              frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div style="margin-top:10px;">
+            <a href="https://youtube.com/@nagaxesports?si=yqZupR4G4-91T3nB" target="_blank">
+              Visit YouTube Channel
+            </a>
+          </div>
+        </aside>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 Naga X ESports — All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>

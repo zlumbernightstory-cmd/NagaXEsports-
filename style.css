@@ -1,0 +1,168 @@
+/* style.css - Full Premium Esports Theme */
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family: "Poppins", sans-serif}
+html,body{height:100%}
+
+/* THEME COLORS */
+:root{
+  --bg:#0b0f17;
+  --card:#0f1624;
+  --accent:#1f7bff;
+  --accent-2:#67a2ff;
+  --muted:#cfd8ef;
+  --glass: rgba(17,24,39,0.55);
+}
+
+/* GLOBAL */
+body{
+  background:var(--bg);
+  color:var(--muted);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+
+/* NAVBAR */
+.navbar{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 36px;
+  background: rgba(8,12,20,0.6);
+  backdrop-filter: blur(8px);
+  border-bottom:1px solid rgba(31,123,255,0.08);
+  position:sticky;
+  top:0;
+  z-index:40;
+}
+.logo{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  text-decoration:none;
+  color:var(--accent);
+  font-weight:800;
+  font-size:20px;
+}
+.logo .mark{
+  width:42px;height:42px;border-radius:8px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:flex;align-items:center;justify-content:center;
+  color:#031029;font-weight:900;box-shadow:0 6px 22px rgba(31,123,255,0.12);
+}
+.nav-links{
+  display:flex;gap:18px;align-items:center;
+}
+.nav-links a{
+  color:var(--muted);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px;
+}
+.nav-links a:hover{color:var(--accent);box-shadow:0 4px 18px rgba(31,123,255,0.06);}
+
+/* MOBILE NAV BUTTON */
+.nav-toggle{display:none;background:transparent;border:0;color:var(--muted);font-weight:700}
+
+/* HERO */
+.hero{
+  min-height:78vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:48px 24px;
+  position:relative;
+}
+.hero-inner{
+  width:100%;max-width:1200px;display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center;
+}
+.hero-copy h1{
+  font-size:44px;color:#fff;line-height:1.02;text-shadow:0 0 16px rgba(31,123,255,0.06);
+}
+.hero-copy p{margin-top:12px;color:#bfcff6;max-width:680px;font-size:17px;}
+.hero-cta{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  padding:12px 26px;border-radius:12px;border:2px solid var(--accent);
+  background:transparent;color:var(--accent);font-weight:700;text-decoration:none;
+  transition:all .18s ease;cursor:pointer;
+}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#031029;border:0;box-shadow:0 12px 34px rgba(31,123,255,0.12)}
+.btn:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(31,123,255,0.08)}
+
+/* FEATURES */
+.features{
+  margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;
+}
+.feature-card{
+  background:var(--card);padding:14px;border-radius:12px;min-width:160px;flex:1 1 180px;border:1px solid rgba(31,123,255,0.06);
+}
+.feature-card h4{color:#eaf3ff;font-size:15px;margin-bottom:6px}
+.feature-card p{font-size:13px;color:#b9c8ff;opacity:0.9}
+
+/* RIGHT PANEL (Sign / Ticker) */
+.side-card{
+  background:var(--glass);padding:20px;border-radius:14px;border:1px solid rgba(31,123,255,0.06);backdrop-filter:blur(10px);
+  display:flex;flex-direction:column;gap:12px;
+}
+.side-card h3{color:#fff}
+.small{
+  font-size:13px;color:#cbdcff
+}
+
+/* TOURNAMENTS (INDEX) */
+.section{padding:56px 24px}
+.container{max-width:1200px;margin:0 auto}
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.section-header h2{color:#fff;font-size:22px}
+.card-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.t-card{background:var(--card);padding:16px;border-radius:12px;border:1px solid rgba(31,123,255,0.04)}
+.t-card h4{color:#eaf3ff;margin-bottom:8px}
+.t-card p{font-size:14px;color:#c9d9ff}
+
+/* PORTAL / REGISTRATION */
+.portal-container{min-height:75vh;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.portal-box{
+  width:100%;max-width:720px;background:linear-gradient(180deg, rgba(8,12,22,0.55), rgba(12,17,28,0.6));
+  padding:28px;border-radius:14px;border:1px solid rgba(31,123,255,0.06);box-shadow:0 20px 44px rgba(7,10,18,0.6);
+}
+.portal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.portal-grid .full{grid-column:1/-1}
+.portal-box h2{font-size:28px;color:#fff;margin-bottom:6px}
+.portal-box p.sub{color:#bfcff6;margin-bottom:16px}
+
+/* FORM */
+.form-row{display:flex;gap:12px}
+.input,select,textarea{
+  width:100%;padding:12px;border-radius:10px;border:1px solid rgba(31,123,255,0.14);
+  background:#07101a;color:var(--muted);font-size:15px;
+}
+.input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 6px 24px rgba(31,123,255,0.08);border-color:var(--accent-2)}
+.label{font-size:13px;color:#9fc0ff;margin-bottom:6px;display:block}
+
+/* players list styling (5 boxes) */
+.players{display:grid;grid-template-columns:repeat(1,1fr);gap:10px}
+@media(min-width:800px){.players{grid-template-columns:repeat(2,1fr)}}
+.player-box{display:flex;gap:10px;align-items:center}
+.player-box .num{width:36px;height:36px;border-radius:8px;background:linear-gradient(180deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#031029;font-weight:700}
+
+/* full width button */
+.form-actions{display:flex;gap:12px;flex-direction:column;margin-top:8px}
+.btn-full{width:100%;padding:12px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#031029;font-weight:800;cursor:pointer}
+
+/* FOOTER */
+.footer{margin-top:40px;padding:28px 24px;background:rgba(6,10,16,0.4);border-top:1px solid rgba(31,123,255,0.03)}
+.footer .f-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.footer p{color:#9fb6ff;font-size:14px}
+
+/* UTIL */
+.center{text-align:center}
+
+/* ANIMATIONS */
+@keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .nav-toggle{display:block}
+  .portal-grid{grid-template-columns:1fr}
+  .logo{font-size:18px}
+}
